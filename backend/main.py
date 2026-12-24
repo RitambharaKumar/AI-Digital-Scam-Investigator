@@ -1,4 +1,5 @@
 from url_detector import analyze_url
+from explanation_engine import generate_explanation
 from risk_engine import generate_risk_report
 from fastapi import FastAPI
 from pydantic import BaseModel
@@ -45,9 +46,15 @@ def analyze_scam(request: ScamRequest):
         rule_result,
         ml_result
     )
+    explanation = generate_explanation(
+        rule_result,
+        ml_result,
+        final_report
+    )
     return {
         "submitted_message": message,
-        "investigation_report": final_report
+        "investigation_report": final_report,
+        "explainable_report": explanation
     }
 
 
