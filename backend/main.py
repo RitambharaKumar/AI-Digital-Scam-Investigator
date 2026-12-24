@@ -1,10 +1,10 @@
 from url_detector import analyze_url
+from ai_explanation import generate_ai_explanation
 from knowledge_retriever import retrieve_knowledge
 from explanation_engine import generate_explanation
 from risk_engine import generate_risk_report
 from fastapi import FastAPI
 from pydantic import BaseModel
-
 from scam_detector import detect_scam
 from url_detector import analyze_url
 from ml_detector import predict_message
@@ -54,14 +54,23 @@ def analyze_scam(request: ScamRequest):
     )
     
     knowledge_results = retrieve_knowledge(
-    message,
-    rule_result.get("categories", [])
-)
+       message,
+       rule_result.get("categories", [])
+    )
+    
+    ai_explanation = generate_ai_explanation(
+       message,
+       final_report,
+       explanation,
+       knowledge_results
+    )
+
     return {
         "submitted_message": message,
         "investigation_report": final_report,
         "explainable_report": explanation,
-        "knowledge_results": knowledge_results
+        "knowledge_results": knowledge_results,
+        "ai_explanation": ai_explanation
     }
 
 
