@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Morrow is the calm, connected workspace where ambitious teams plan projects, automate busywork, and turn ideas into outcomes.">
+  <title>Morrow — Make space for great work</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <script>document.documentElement.classList.add('js');</script>
+  <style>
+    :root {
+      --ink: #151426;
+      --muted: #666476;
+      --paper: #fbfbfd;
+      --white: #ffffff;
+      --line: #e8e7ee;
+      --purple: #6c55e7;
+      --purple-dark: #553bd2;
+      --purple-soft: #eee9ff;
+      --lime: #c9f27c;
+      --green: #18794e;
+      --orange: #ffbe76;
+      --radius: 22px;
+      --shadow: 0 24px 70px rgba(28, 22, 62, 0.12);
+      --font-body: 'DM Sans', sans-serif;
+      --font-display: 'Manrope', sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body {
+      font-family: var(--font-body);
+      color: var(--ink);
+      background: var(--paper);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    button, input { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    button { cursor: pointer; }
+    a { color: inherit; text-decoration: none; }
+    img, svg { display: block; }
+    .container { width: min(1180px, calc(100% - 48px)); margin-inline: auto; }
+    .icon { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: 0 0 auto; }
+    .skip-link { position: fixed; left: 16px; top: -80px; z-index: 200; background: var(--ink); color: white; padding: 10px 18px; border-radius: 8px; }
+    .skip-link:focus { top: 16px; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      min-height: 48px;
+      padding: 0 21px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      font-weight: 700;
+      font-size: 15px;
+      transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn:focus-visible, .menu-button:focus-visible, .faq-question:focus-visible { outline: 3px solid rgba(108,85,231,.28); outline-offset: 3px; }
+    .btn-primary { background: var(--ink); color: white; box-shadow: 0 8px 24px rgba(21,20,38,.16); }
+    .btn-primary:hover { background: #2b2941; box-shadow: 0 12px 30px rgba(21,20,38,.22); }
+    .btn-purple { background: var(--purple); color: white; box-shadow: 0 10px 28px rgba(108,85,231,.28); }
+    .btn-purple:hover { background: var(--purple-dark); }
+    .btn-light { background: white; color: var(--ink); border-color: var(--line); }
+    .btn-light:hover { border-color: #c9c6d4; box-shadow: 0 8px 22px rgba(21,20,38,.07); }
+    .btn .icon { width: 17px; height: 17px; transition: transform .2s ease; }
+    .btn:hover .icon-arrow { transform: translateX(3px); }
+
+    /* Navigation */
+    .site-header { position: sticky; top: 0; z-index: 50; background: rgba(251,251,253,.86); backdrop-filter: blur(18px); border-bottom: 1px solid transparent; transition: border-color .2s, box-shadow .2s; }
+    .site-header.scrolled { border-color: var(--line); box-shadow: 0 6px 24px rgba(21,20,38,.035); }
+    .nav-wrap { height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 28px; }
+    .logo { display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-display); font-weight: 800; font-size: 22px; letter-spacing: -.7px; }
+    .logo-mark { width: 33px; height: 33px; border-radius: 10px; background: var(--ink); position: relative; overflow: hidden; }
+    .logo-mark::before, .logo-mark::after { content: ''; position: absolute; background: var(--lime); border-radius: 50%; }
+    .logo-mark::before { width: 15px; height: 15px; left: 6px; top: 8px; box-shadow: 11px -3px 0 #9e89ff; }
+    .logo-mark::after { width: 7px; height: 7px; right: 5px; bottom: 5px; background: white; }
+    .desktop-nav { display: flex; align-items: center; gap: 32px; margin-left: 36px; }
+    .desktop-nav a { font-size: 14px; font-weight: 600; color: #535164; position: relative; }
+    .desktop-nav a::after { content: ''; position: absolute; left: 0; right: 100%; bottom: -6px; height: 2px; background: var(--purple); transition: right .2s; }
+    .desktop-nav a:hover { color: var(--ink); }
+    .desktop-nav a:hover::after { right: 0; }
+    .nav-actions { display: flex; align-items: center; gap: 10px; margin-left: auto; }
+    .login-btn { border: 0; background: transparent; padding: 10px 14px; font-weight: 600; font-size: 14px; color: #4c4a59; }
+    .nav-actions .btn { min-height: 42px; padding-inline: 17px; border-radius: 10px; font-size: 14px; }
+    .menu-button { display: none; width: 42px; height: 42px; border: 1px solid var(--line); border-radius: 10px; background: white; align-items: center; justify-content: center; }
+    .mobile-menu { display: none; }
+
+    /* Hero */
+    .hero { position: relative; padding: 82px 0 68px; isolation: isolate; }
+    .hero::before { content: ''; position: absolute; z-index: -2; width: 680px; height: 680px; border-radius: 50%; right: -260px; top: -170px; background: radial-gradient(circle, rgba(179,157,255,.25), rgba(179,157,255,0) 68%); pointer-events: none; }
+    .hero::after { content: ''; position: absolute; z-index: -3; inset: 0; opacity: .36; background-image: linear-gradient(rgba(80,70,120,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(80,70,120,.05) 1px, transparent 1px); background-size: 54px 54px; mask-image: linear-gradient(to bottom, black, transparent 88%); pointer-events: none; }
+    .hero-grid { display: grid; grid-template-columns: .95fr 1.05fr; align-items: center; gap: 56px; }
+    .announcement { display: inline-flex; align-items: center; gap: 9px; padding: 6px 12px 6px 7px; background: white; border: 1px solid #e4e0ef; border-radius: 100px; font-size: 12px; font-weight: 700; color: #575367; box-shadow: 0 4px 16px rgba(30,20,70,.04); margin-bottom: 24px; }
+    .announcement-label { background: var(--purple-soft); color: var(--purple-dark); padding: 3px 8px; border-radius: 100px; font-size: 10px; text-transform: uppercase; letter-spacing: .7px; }
+    .announcement .icon { width: 14px; height: 14px; }
+    h1, h2, h3 { font-family: var(--font-display); line-height: 1.12; letter-spacing: -.045em; }
+    h1 { font-size: clamp(47px, 5.15vw, 72px); line-height: 1.04; font-weight: 800; letter-spacing: -.065em; max-width: 620px; }
+    .highlight { position: relative; color: var(--purple); white-space: nowrap; }
+    .highlight svg { position: absolute; width: 100%; height: 12px; left: 0; bottom: -8px; color: var(--lime); }
+    .hero-copy > p { font-size: 18px; color: var(--muted); max-width: 530px; margin: 27px 0 30px; line-height: 1.72; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .hero-actions .btn { min-height: 53px; padding-inline: 23px; }
+    .play-icon { width: 29px; height: 29px; border-radius: 50%; background: var(--purple-soft); color: var(--purple); display: grid; place-items: center; }
+    .play-icon .icon { width: 13px; height: 13px; fill: currentColor; stroke: none; margin-left: 1px; }
+    .hero-note { display: flex; align-items: center; gap: 16px; margin-top: 21px; color: #7b7888; font-size: 12px; }
+    .hero-note span { display: flex; align-items: center; gap: 5px; }
+    .hero-note .icon { width: 14px; height: 14px; color: var(--green); }
+
+    /* Product illustration */
+    .hero-visual { position: relative; min-height: 535px; display: flex; align-items: center; }
+    .visual-blob { position: absolute; width: 460px; height: 460px; border-radius: 45% 55% 58% 42% / 47% 40% 60% 53%; background: linear-gradient(145deg, #e6dfff, #f0ecff 55%, #effbdc); right: -20px; top: 25px; transform: rotate(-8deg); }
+    .app-window { position: relative; z-index: 2; width: 100%; max-width: 580px; margin-left: auto; background: #fff; border: 1px solid rgba(213,208,227,.8); border-radius: 18px; box-shadow: 0 34px 85px rgba(45,32,94,.19), 0 4px 14px rgba(45,32,94,.06); overflow: hidden; transform: rotate(1.5deg); }
+    .window-bar { height: 41px; display: flex; align-items: center; padding: 0 14px; border-bottom: 1px solid #efedf3; background: #fdfdfe; gap: 11px; }
+    .window-dots { display: flex; gap: 5px; }
+    .window-dots i { width: 7px; height: 7px; background: #dedbe5; border-radius: 50%; }
+    .window-dots i:first-child { background: #ffad9f; }
+    .window-dots i:nth-child(2) { background: #ffd38a; }
+    .window-dots i:nth-child(3) { background: #a8ddb5; }
+    .window-address { margin: auto; width: 42%; height: 20px; background: #f3f1f7; border-radius: 6px; color: #aaa5b4; font-size: 8px; display: flex; align-items: center; justify-content: center; letter-spacing: .2px; }
+    .app-layout { display: grid; grid-template-columns: 55px 1fr; min-height: 408px; }
+    .app-sidebar { border-right: 1px solid #efedf3; padding: 16px 0; display: flex; flex-direction: column; align-items: center; gap: 17px; background: #fcfcfe; }
+    .mini-logo { width: 24px; height: 24px; border-radius: 7px; background: var(--ink); margin-bottom: 6px; position: relative; }
+    .mini-logo::after { content: ''; position: absolute; width: 8px; height: 8px; background: var(--lime); border-radius: 50%; left: 7px; top: 7px; box-shadow: 5px -2px 0 #9a81ff; }
+    .side-icon { width: 27px; height: 27px; border-radius: 7px; display: grid; place-items: center; color: #aaa6b5; }
+    .side-icon.active { color: var(--purple); background: var(--purple-soft); }
+    .side-icon .icon { width: 13px; height: 13px; }
+    .side-avatar { margin-top: auto; width: 25px; height: 25px; border-radius: 50%; background: #f3c9a8; color: #713d22; font-size: 8px; font-weight: 700; display: grid; place-items: center; }
+    .app-main { padding: 18px 19px; min-width: 0; }
+    .app-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+    .breadcrumb { font-size: 9px; color: #aaa6b2; }
+    .breadcrumb b { color: #595666; font-weight: 600; }
+    .app-top-right { display: flex; align-items: center; gap: 8px; }
+    .avatar-stack { display: flex; }
+    .avatar-stack span { width: 24px; height: 24px; border-radius: 50%; border: 2px solid white; margin-left: -6px; display: grid; place-items: center; font-size: 7px; font-weight: 700; }
+    .avatar-stack span:nth-child(1) { background: #f4c8a8; color: #774424; }
+    .avatar-stack span:nth-child(2) { background: #c5bdf7; color: #433489; }
+    .avatar-stack span:nth-child(3) { background: #bde2d1; color: #215e47; }
+    .app-more { color: #aaa6b2; letter-spacing: 1px; font-size: 11px; }
+    .project-heading { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px; }
+    .project-heading small { font-size: 8px; color: #aaa6b2; text-transform: uppercase; letter-spacing: .7px; }
+    .project-heading h3 { font-size: 18px; letter-spacing: -.6px; margin-top: 3px; }
+    .new-task { border: 0; background: var(--purple); color: white; font-size: 8px; font-weight: 700; padding: 7px 10px; border-radius: 6px; }
+    .project-meta { display: flex; align-items: center; gap: 12px; margin-bottom: 15px; }
+    .meta-pill { background: #f3f1f7; border-radius: 5px; padding: 4px 7px; font-size: 8px; color: #777382; }
+    .meta-pill.green { background: #eaf6ef; color: #34805c; }
+    .progress-track { height: 4px; background: #efedf3; border-radius: 9px; flex: 1; overflow: hidden; }
+    .progress-track i { display: block; width: 68%; height: 100%; background: var(--purple); border-radius: inherit; }
+    .project-meta > b { font-size: 8px; color: #716d7b; }
+    .board { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
+    .board-column { background: #f8f7fa; border-radius: 9px; padding: 9px; min-height: 223px; }
+    .board-label { display: flex; justify-content: space-between; font-size: 8px; font-weight: 700; color: #75717f; margin-bottom: 9px; }
+    .board-label span:last-child { color: #aaa6b1; font-weight: 500; }
+    .task-card { background: white; border: 1px solid #eceaf0; border-radius: 7px; padding: 9px; margin-bottom: 7px; box-shadow: 0 2px 4px rgba(25,20,50,.025); }
+    .task-tag { display: inline-block; font-size: 6px; padding: 2px 5px; border-radius: 3px; background: #eeebff; color: #755bd6; font-weight: 700; margin-bottom: 6px; }
+    .task-tag.orange { background: #fff0db; color: #ad6d19; }
+    .task-tag.blue { background: #e5f3ff; color: #35779e; }
+    .task-tag.green { background: #e6f5ec; color: #37805b; }
+    .task-card p { font-size: 8px; line-height: 1.45; font-weight: 600; color: #4c4856; }
+    .task-bottom { display: flex; align-items: center; justify-content: space-between; margin-top: 9px; }
+    .task-person { width: 16px; height: 16px; border-radius: 50%; display: grid; place-items: center; font-size: 5px; font-weight: 700; background: #f2c6a7; color: #734125; }
+    .task-date { font-size: 6px; color: #aaa6b0; }
+    .task-line { height: 3px; width: 75%; border-radius: 4px; background: #f0eef4; margin-top: 8px; }
+    .task-line.short { width: 46%; margin-top: 4px; }
+    .floating-note { position: absolute; z-index: 4; right: -27px; bottom: 54px; width: 218px; background: rgba(255,255,255,.96); border: 1px solid rgba(226,222,234,.8); border-radius: 13px; padding: 13px; display: flex; gap: 11px; align-items: center; box-shadow: 0 18px 45px rgba(36,25,78,.16); transform: rotate(-2deg); animation: float 5s ease-in-out infinite; }
+    .note-check { width: 34px; height: 34px; background: var(--lime); color: #284515; border-radius: 10px; display: grid; place-items: center; }
+    .note-check .icon { width: 17px; height: 17px; stroke-width: 2.4; }
+    .floating-note b { display: block; font-size: 11px; }
+    .floating-note small { display: block; color: #9793a1; font-size: 8px; margin-top: 1px; }
+    .floating-time { position: absolute; z-index: 3; left: -28px; top: 69px; background: var(--ink); color: white; border-radius: 12px; padding: 12px 16px; box-shadow: 0 15px 30px rgba(21,20,38,.2); transform: rotate(-4deg); }
+    .floating-time small { display: block; color: #b8b4c7; font-size: 8px; }
+    .floating-time b { font-family: var(--font-display); font-size: 19px; letter-spacing: -.5px; }
+    .floating-time b span { color: var(--lime); }
+    @keyframes float { 0%,100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-8px) rotate(-2deg); } }
+
+    /* Logo cloud */
+    .logo-cloud { padding: 42px 0 52px; border-top: 1px solid var(--line); }
+    .logo-cloud p { text-align: center; font-size: 11px; letter-spacing: 1.2px; text-transform: uppercase; color: #9995a3; font-weight: 700; margin-bottom: 27px; }
+    .logo-list { display: flex; align-items: center; justify-content: space-between; gap: 30px; color: #716e79; }
+    .client-logo { display: flex; align-items: center; gap: 8px; font-family: var(--font-display); font-size: 18px; font-weight: 800; letter-spacing: -.7px; opacity: .72; transition: opacity .2s; }
+    .client-logo:hover { opacity: 1; }
+    .client-logo i { width: 21px; height: 21px; display: block; border-radius: 6px; background: currentColor; position: relative; }
+    .client-logo:nth-child(2) i { border-radius: 50%; }
+    .client-logo:nth-child(3) i { transform: rotate(45deg); border-radius: 4px; }
+    .client-logo:nth-child(4) i { clip-path: polygon(50% 0,100% 100%,0 100%); border-radius: 0; }
+    .client-logo:nth-child(5) i { border-radius: 50% 50% 5px 50%; }
+    /* Shared section styles */
+    .section { padding: 108px 0; }
+    .section-heading { max-width: 680px; margin: 0 auto 54px; text-align: center; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 7px; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 1.5px; color: var(--purple); margin-bottom: 16px; }
+    .eyebrow::before { content: ''; width: 18px; height: 2px; background: currentColor; border-radius: 4px; }
+    .section-heading h2 { font-size: clamp(35px, 4vw, 49px); font-weight: 800; }
+    .section-heading p { color: var(--muted); font-size: 17px; margin-top: 18px; max-width: 580px; margin-inline: auto; }
+
+    /* Feature bento */
+    .features { background: white; border-top: 1px solid #efedf3; }
+    .bento { display: grid; grid-template-columns: 1.13fr .87fr; gap: 20px; }
+    .feature-card { min-height: 390px; border-radius: var(--radius); padding: 34px; position: relative; overflow: hidden; border: 1px solid #eae7f0; }
+    .feature-card h3 { font-size: 25px; margin-bottom: 11px; }
+    .feature-card > p { color: var(--muted); font-size: 15px; max-width: 420px; }
+    .feature-card.projects { background: #f0edff; }
+    .feature-card.automation { background: #191727; color: white; }
+    .feature-card.automation > p { color: #aaa6b9; }
+    .feature-card.insights { background: #eff8f3; }
+    .feature-card.collaboration { background: #fff5e9; }
+    .feature-kicker { display: inline-flex; align-items: center; gap: 6px; font-size: 10px; text-transform: uppercase; letter-spacing: 1px; font-weight: 800; margin-bottom: 17px; color: var(--purple); }
+    .feature-kicker .icon { width: 14px; height: 14px; }
+    .automation .feature-kicker { color: var(--lime); }
+    .insights .feature-kicker { color: #26815a; }
+    .collaboration .feature-kicker { color: #b46420; }
+
+    .mini-board { position: absolute; left: 34px; right: -28px; bottom: -19px; height: 184px; background: white; border-radius: 14px 0 0 0; box-shadow: 0 18px 40px rgba(67,47,132,.12); padding: 17px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; transform: rotate(-1deg); }
+    .mini-column { background: #f8f7fb; border-radius: 9px; padding: 10px; }
+    .mini-column > b { font-size: 8px; color: #7c7786; }
+    .mini-task { background: white; border: 1px solid #efedf3; border-radius: 7px; padding: 9px; margin-top: 8px; }
+    .mini-task i { display: block; height: 5px; width: 80%; background: #ded9ec; border-radius: 4px; }
+    .mini-task i:nth-child(2) { width: 48%; height: 4px; background: #eeebf4; margin-top: 5px; }
+    .mini-task .mini-task-footer { display: flex; justify-content: space-between; margin-top: 10px; }
+    .mini-task .mini-task-footer i:first-child { width: 13px; height: 13px; border-radius: 50%; background: #f2c6a7; }
+    .mini-task .mini-task-footer i:last-child { width: 20px; background: #e4ddf8; }
+
+    .automation-flow { position: absolute; left: 34px; right: 34px; bottom: 32px; }
+    .flow-node { display: flex; align-items: center; gap: 12px; background: #262334; border: 1px solid #373345; border-radius: 12px; padding: 12px 14px; position: relative; }
+    .flow-node + .flow-node { margin-top: 26px; }
+    .flow-node + .flow-node::before { content: ''; position: absolute; height: 27px; width: 1px; background: #514a65; left: 29px; top: -27px; }
+    .flow-node + .flow-node::after { content: ''; position: absolute; width: 6px; height: 6px; border-right: 1px solid #756c8a; border-bottom: 1px solid #756c8a; transform: rotate(45deg); left: 27px; top: -11px; }
+    .flow-icon { width: 31px; height: 31px; border-radius: 8px; background: #383248; color: #b9a5ff; display: grid; place-items: center; }
+    .flow-node:last-child .flow-icon { background: #35432b; color: var(--lime); }
+    .flow-icon .icon { width: 15px; height: 15px; }
+    .flow-node b { font-size: 11px; display: block; }
+    .flow-node small { color: #8f899e; font-size: 8px; display: block; margin-top: 1px; }
+    .flow-toggle { margin-left: auto; width: 27px; height: 16px; background: var(--purple); border-radius: 20px; position: relative; }
+    .flow-toggle::after { content: ''; position: absolute; width: 11px; height: 11px; background: white; border-radius: 50%; right: 2px; top: 2.5px; }
+
+    .chart-wrap { position: absolute; left: 34px; right: 34px; bottom: 28px; height: 164px; background: white; border: 1px solid #deebdf; border-radius: 14px; padding: 16px; box-shadow: 0 15px 30px rgba(43,92,60,.06); }
+    .chart-head { display: flex; justify-content: space-between; align-items: flex-start; }
+    .chart-head small { font-size: 8px; color: #8d9890; }
+    .chart-head b { font-family: var(--font-display); font-size: 21px; display: block; letter-spacing: -.7px; }
+    .chart-delta { font-size: 8px; color: #27744f; background: #e5f5eb; padding: 4px 6px; border-radius: 5px; font-weight: 700; }
+    .bar-chart { height: 83px; display: flex; align-items: flex-end; gap: 9px; border-bottom: 1px solid #edf0ed; margin-top: 12px; padding: 0 3px; }
+    .bar-chart i { flex: 1; background: #d8e9dd; border-radius: 4px 4px 0 0; min-height: 12px; transition: height .5s ease; }
+    .bar-chart i:nth-child(1) { height: 28%; }
+    .bar-chart i:nth-child(2) { height: 44%; }
+    .bar-chart i:nth-child(3) { height: 38%; }
+    .bar-chart i:nth-child(4) { height: 66%; }
+    .bar-chart i:nth-child(5) { height: 58%; }
+    .bar-chart i:nth-child(6) { height: 82%; background: #6b55df; }
+    .bar-chart i:nth-child(7) { height: 95%; background: #29a26d; }
+
+    .comments { position: absolute; left: 34px; right: 34px; bottom: 29px; }
+    .comment { display: flex; gap: 11px; align-items: flex-start; background: rgba(255,255,255,.9); padding: 13px; border-radius: 12px; border: 1px solid #f0e6d9; box-shadow: 0 8px 20px rgba(112,74,30,.04); }
+    .comment + .comment { margin-top: 9px; margin-left: 31px; }
+    .comment-avatar { flex: 0 0 auto; width: 29px; height: 29px; border-radius: 50%; display: grid; place-items: center; font-size: 8px; font-weight: 800; background: #e2d6ff; color: #5a419f; }
+    .comment:nth-child(2) .comment-avatar { background: #c7e5d5; color: #266147; }
+    .comment b { font-size: 9px; }
+    .comment b span { color: #aaa0b0; font-weight: 400; margin-left: 5px; font-size: 7px; }
+    .comment p { font-size: 9px; color: #716a72; margin-top: 3px; line-height: 1.45; }
+    .reaction { display: inline-flex; align-items: center; gap: 3px; background: #fff2d9; border-radius: 8px; padding: 2px 5px; margin-top: 6px; font-size: 7px; }
+
+    /* Testimonial */
+    .story { padding: 20px 0 108px; background: white; }
+    .story-card { background: #1b1929; color: white; border-radius: 28px; padding: 65px 70px; display: grid; grid-template-columns: 1.35fr .65fr; gap: 65px; position: relative; overflow: hidden; }
+    .story-card::after { content: ''; position: absolute; width: 370px; height: 370px; border-radius: 50%; background: radial-gradient(circle, rgba(126,93,238,.25), transparent 68%); right: -100px; top: -120px; }
+    .quote-mark { font-family: Georgia, serif; font-size: 74px; line-height: .7; color: var(--lime); margin-bottom: 25px; }
+    blockquote { font-family: var(--font-display); font-size: clamp(25px, 2.7vw, 35px); line-height: 1.42; letter-spacing: -.035em; font-weight: 600; }
+    .quote-author { display: flex; align-items: center; gap: 13px; margin-top: 29px; }
+    .author-avatar { width: 43px; height: 43px; border-radius: 50%; background: linear-gradient(145deg, #f1c4a5, #d79370); display: grid; place-items: center; color: #58321f; font-size: 11px; font-weight: 800; }
+    .quote-author b { display: block; font-size: 13px; }
+    .quote-author small { color: #9994a8; font-size: 11px; }
+    .story-stats { display: flex; flex-direction: column; justify-content: center; gap: 29px; position: relative; z-index: 1; }
+    .story-stat { border-left: 1px solid #3b374b; padding-left: 25px; }
+    .story-stat b { font-family: var(--font-display); font-size: 37px; letter-spacing: -.05em; display: block; color: var(--lime); }
+    .story-stat span { color: #aaa5b5; font-size: 12px; }
+
+    /* Pricing */
+    .pricing { background: #f7f6fa; border-top: 1px solid #efedf3; }
+    .pricing .section-heading { margin-bottom: 32px; }
+    .billing-toggle { display: flex; justify-content: center; align-items: center; gap: 12px; margin-bottom: 42px; font-size: 13px; font-weight: 600; }
+    .switch { width: 44px; height: 25px; border: 0; border-radius: 30px; background: #d8d4e1; padding: 3px; position: relative; transition: background .2s; }
+    .switch::after { content: ''; width: 19px; height: 19px; border-radius: 50%; background: white; display: block; transition: transform .2s; box-shadow: 0 2px 5px rgba(0,0,0,.13); }
+    .switch[aria-checked="true"] { background: var(--purple); }
+    .switch[aria-checked="true"]::after { transform: translateX(19px); }
+    .save-badge { background: #e4f5d3; color: #457126; font-size: 9px; padding: 3px 7px; border-radius: 20px; text-transform: uppercase; letter-spacing: .5px; }
+    .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; align-items: stretch; }
+    .price-card { background: white; border: 1px solid #e6e3ec; border-radius: 20px; padding: 29px; display: flex; flex-direction: column; position: relative; }
+    .price-card.featured { border: 2px solid var(--purple); box-shadow: 0 20px 50px rgba(79,56,164,.11); padding: 28px; }
+    .popular-badge { position: absolute; top: 17px; right: 17px; background: var(--purple-soft); color: var(--purple-dark); font-size: 9px; text-transform: uppercase; letter-spacing: .7px; font-weight: 800; padding: 5px 8px; border-radius: 20px; }
+    .plan-name { font-family: var(--font-display); font-weight: 800; font-size: 18px; }
+    .plan-description { color: #8a8694; font-size: 12px; margin-top: 7px; min-height: 39px; }
+    .price { display: flex; align-items: flex-end; gap: 5px; margin: 22px 0; }
+    .price b { font-family: var(--font-display); font-size: 42px; line-height: 1; letter-spacing: -.06em; }
+    .price span { color: #94909e; font-size: 11px; padding-bottom: 4px; }
+    .price-card .btn { width: 100%; min-height: 44px; font-size: 13px; }
+    .plan-features { list-style: none; margin-top: 25px; display: grid; gap: 12px; }
+    .plan-features li { display: flex; align-items: center; gap: 9px; font-size: 12px; color: #5d5967; }
+    .plan-features .icon { width: 15px; height: 15px; color: var(--green); stroke-width: 2.3; }
+    .pricing-note { text-align: center; color: #9995a1; font-size: 11px; margin-top: 24px; }
+
+    /* FAQ */
+    .faq { background: white; }
+    .faq-layout { display: grid; grid-template-columns: .72fr 1.28fr; gap: 85px; }
+    .faq-intro h2 { font-size: 41px; }
+    .faq-intro p { color: var(--muted); font-size: 15px; margin-top: 17px; }
+    .faq-intro a { display: inline-flex; align-items: center; gap: 6px; color: var(--purple); font-size: 13px; font-weight: 700; margin-top: 20px; }
+    .faq-intro a .icon { width: 15px; height: 15px; }
+    .faq-list { border-top: 1px solid var(--line); }
+    .faq-item { border-bottom: 1px solid var(--line); }
+    .faq-question { width: 100%; border: 0; background: transparent; display: flex; align-items: center; justify-content: space-between; gap: 20px; text-align: left; padding: 22px 0; font-family: var(--font-display); font-weight: 700; font-size: 15px; color: var(--ink); }
+    .faq-question .icon { width: 18px; height: 18px; color: #8b8795; transition: transform .25s; }
+    .faq-item.open .faq-question .icon { transform: rotate(180deg); color: var(--purple); }
+    .faq-answer { max-height: 0; overflow: hidden; transition: max-height .3s ease; }
+    .faq-answer p { color: var(--muted); font-size: 14px; padding: 0 38px 22px 0; }
+
+    /* CTA and footer */
+    .cta-section { padding: 20px 0 90px; background: white; }
+    .cta { background: var(--purple); color: white; border-radius: 28px; padding: 65px 40px; text-align: center; position: relative; overflow: hidden; }
+    .cta::before, .cta::after { content: ''; position: absolute; border-radius: 50%; border: 1px solid rgba(255,255,255,.13); }
+    .cta::before { width: 440px; height: 440px; left: -190px; top: -240px; box-shadow: 0 0 0 50px rgba(255,255,255,.025), 0 0 0 100px rgba(255,255,255,.02); }
+    .cta::after { width: 330px; height: 330px; right: -150px; bottom: -220px; box-shadow: 0 0 0 50px rgba(255,255,255,.025); }
+    .cta-content { position: relative; z-index: 1; }
+    .cta h2 { font-size: clamp(36px, 4.5vw, 52px); max-width: 650px; margin: 0 auto; }
+    .cta p { color: #dcd5fa; margin: 17px auto 27px; font-size: 16px; }
+    .cta-actions { display: flex; justify-content: center; gap: 11px; flex-wrap: wrap; }
+    .cta .btn-primary { background: var(--lime); color: #202313; box-shadow: 0 10px 25px rgba(25,15,60,.18); }
+    .cta .btn-primary:hover { background: #d5fa92; }
+    .cta .btn-light { background: transparent; color: white; border-color: rgba(255,255,255,.28); }
+    .cta .btn-light:hover { background: rgba(255,255,255,.08); }
+    .cta small { display: block; color: #c6bce9; font-size: 10px; margin-top: 17px; }
+
+    .site-footer { background: #171522; color: white; padding: 65px 0 25px; }
+    .footer-grid { display: grid; grid-template-columns: 1.5fr repeat(3, 1fr); gap: 55px; }
+    .footer-brand p { color: #918c9e; font-size: 13px; max-width: 270px; margin-top: 18px; }
+    .footer-brand .logo-mark { background: white; }
+    .footer-column h3 { font-family: var(--font-body); font-size: 11px; letter-spacing: 1px; text-transform: uppercase; color: #d4d0dc; margin-bottom: 18px; }
+    .footer-column a { display: block; color: #918c9e; font-size: 12px; margin-top: 11px; transition: color .2s; }
+    .footer-column a:hover { color: var(--lime); }
+    .footer-bottom { border-top: 1px solid #2d2a38; margin-top: 48px; padding-top: 23px; display: flex; justify-content: space-between; align-items: center; gap: 20px; color: #777280; font-size: 11px; }
+    .social-links { display: flex; gap: 9px; }
+    .social-links a { width: 31px; height: 31px; border: 1px solid #35313f; border-radius: 8px; display: grid; place-items: center; color: #aaa4b3; font-size: 11px; font-weight: 700; }
+    .social-links a:hover { border-color: #655e70; color: white; }
+
+    /* Dialog and toast */
+    .auth-dialog { width: min(440px, calc(100% - 32px)); border: 0; border-radius: 22px; padding: 0; box-shadow: 0 30px 100px rgba(12,9,30,.3); color: var(--ink); }
+    .auth-dialog::backdrop { background: rgba(18,15,32,.58); backdrop-filter: blur(6px); }
+    .dialog-inner { padding: 33px; position: relative; }
+    .dialog-close { position: absolute; top: 16px; right: 16px; width: 32px; height: 32px; border-radius: 50%; border: 0; background: #f3f1f6; color: #6f6a78; display: grid; place-items: center; }
+    .dialog-close .icon { width: 16px; height: 16px; }
+    .dialog-logo { margin-bottom: 21px; }
+    .auth-dialog h2 { font-size: 27px; }
+    .dialog-subtitle { color: var(--muted); font-size: 13px; margin: 9px 0 23px; }
+    .form-field { margin-bottom: 14px; }
+    .form-field label { display: block; font-size: 11px; font-weight: 700; margin-bottom: 6px; }
+    .form-field input { width: 100%; height: 46px; border: 1px solid #ddd9e4; border-radius: 10px; padding: 0 13px; color: var(--ink); background: white; font-size: 13px; outline: none; transition: border-color .2s, box-shadow .2s; }
+    .form-field input:focus { border-color: var(--purple); box-shadow: 0 0 0 3px rgba(108,85,231,.12); }
+    .auth-dialog .btn { width: 100%; margin-top: 6px; }
+    .dialog-switch { text-align: center; font-size: 11px; color: #8c8794; margin-top: 18px; }
+    .dialog-switch button { border: 0; background: none; color: var(--purple); font-weight: 700; padding: 0; }
+    .toast { position: fixed; z-index: 150; left: 50%; bottom: 25px; transform: translate(-50%, 30px); opacity: 0; pointer-events: none; background: var(--ink); color: white; border-radius: 12px; padding: 13px 19px; box-shadow: 0 12px 35px rgba(21,20,38,.25); display: flex; align-items: center; gap: 9px; font-size: 13px; transition: opacity .25s, transform .25s; }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+    .toast .icon { color: var(--lime); width: 17px; height: 17px; }
+
+    /* Reveal animation */
+    .js .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+    .js .reveal.visible { opacity: 1; transform: translateY(0); }
+    .js .reveal-delay { transition-delay: .12s; }
+
+    @media (max-width: 1050px) {
+      .hero-grid { gap: 28px; }
+      .floating-time { left: -10px; }
+      .floating-note { right: -5px; }
+      .app-main { padding-inline: 14px; }
+      .story-card { padding: 52px; gap: 40px; }
+      .faq-layout { gap: 50px; }
+    }
+
+    @media (max-width: 860px) {
+      .desktop-nav, .nav-actions { display: none; }
+      .menu-button { display: flex; }
+      .mobile-menu { position: absolute; left: 24px; right: 24px; top: 70px; background: white; border: 1px solid var(--line); border-radius: 15px; box-shadow: var(--shadow); padding: 12px; }
+      .mobile-menu.open { display: grid; }
+      .mobile-menu a { padding: 12px; font-size: 14px; font-weight: 600; border-radius: 8px; }
+      .mobile-menu a:hover { background: #f6f4fa; }
+      .mobile-menu .btn { margin-top: 6px; color: white; }
+      .hero { padding-top: 58px; }
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero-copy { text-align: center; max-width: 680px; margin: auto; }
+      .hero-copy > p { margin-inline: auto; }
+      .hero-actions, .hero-note { justify-content: center; }
+      .hero-visual { width: min(620px, 100%); margin: 15px auto 0; }
+      .visual-blob { right: 5%; }
+      .logo-list { flex-wrap: wrap; justify-content: center; gap: 25px 45px; }
+      .bento { grid-template-columns: 1fr; }
+      .feature-card { min-height: 400px; }
+      .story-card { grid-template-columns: 1fr; gap: 42px; }
+      .story-stats { flex-direction: row; }
+      .story-stat { flex: 1; }
+      .pricing-grid { grid-template-columns: 1fr; max-width: 480px; margin: auto; gap: 15px; }
+      .plan-description { min-height: 0; }
+      .faq-layout { grid-template-columns: 1fr; gap: 35px; }
+      .footer-grid { grid-template-columns: 1.5fr repeat(3, 1fr); gap: 25px; }
+    }
+
+    @media (max-width: 600px) {
+      .container { width: min(100% - 32px, 1180px); }
+      .nav-wrap { height: 69px; }
+      .hero { padding: 42px 0 42px; }
+      h1 { font-size: clamp(42px, 13vw, 57px); }
+      .hero-copy > p { font-size: 16px; margin-top: 23px; }
+      .announcement { font-size: 10px; }
+      .hero-actions { flex-direction: column; }
+      .hero-actions .btn { width: 100%; }
+      .hero-note { gap: 10px; font-size: 10px; }
+      .hero-visual { min-height: 410px; margin-top: 10px; }
+      .app-window { transform: none; border-radius: 13px; }
+      .app-layout { grid-template-columns: 42px 1fr; min-height: 320px; }
+      .app-sidebar { gap: 13px; }
+      .app-main { padding: 14px 11px; }
+      .project-heading h3 { font-size: 14px; }
+      .board { grid-template-columns: repeat(2, 1fr); }
+      .board-column:last-child { display: none; }
+      .board-column { min-height: 180px; }
+      .floating-time { top: 17px; left: -4px; padding: 9px 12px; }
+      .floating-time b { font-size: 15px; }
+      .floating-note { width: 184px; right: -3px; bottom: 7px; padding: 10px; }
+      .window-address { width: 50%; }
+      .logo-cloud { padding-top: 35px; }
+      .logo-list { gap: 22px 30px; }
+      .client-logo { font-size: 15px; }
+      .section { padding: 76px 0; }
+      .section-heading { text-align: left; margin-bottom: 35px; }
+      .section-heading p { margin-inline: 0; font-size: 15px; }
+      .feature-card { padding: 26px; min-height: 385px; }
+      .mini-board { left: 26px; }
+      .automation-flow, .chart-wrap, .comments { left: 26px; right: 26px; }
+      .story { padding-bottom: 76px; }
+      .story-card { padding: 35px 27px; border-radius: 22px; }
+      .story-stats { flex-direction: column; gap: 22px; }
+      .story-stat b { font-size: 31px; }
+      .billing-toggle { gap: 9px; }
+      .faq-intro h2 { font-size: 35px; }
+      .cta-section { padding-bottom: 60px; }
+      .cta { padding: 45px 23px; border-radius: 22px; }
+      .cta-actions { flex-direction: column; }
+      .footer-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-brand { grid-column: 1 / -1; }
+      .footer-bottom { align-items: flex-start; }
+      .dialog-inner { padding: 28px 23px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .js .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7Z"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+    <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9Z"/></symbol>
+    <symbol id="i-message" viewBox="0 0 24 24"><path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4Z"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="m12 3 1.5 5.5L19 10l-5.5 1.5L12 17l-1.5-5.5L5 10l5.5-1.5ZM19 16l.7 2.3L22 19l-2.3.7L19 22l-.7-2.3L16 19l2.3-.7Z"/></symbol>
+  </svg>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-wrap">
+      <a class="logo" href="#" aria-label="Morrow home">
+        <span class="logo-mark" aria-hidden="true"></span>
+        morrow
+      </a>
+      <nav class="desktop-nav" aria-label="Main navigation">
+        <a href="#product">Product</a>
+        <a href="#customers">Customers</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">Resources</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="login-btn auth-trigger" data-mode="login">Log in</button>
+        <button class="btn btn-primary auth-trigger" data-mode="signup">Start for free <svg class="icon icon-arrow"><use href="#i-arrow"/></svg></button>
+      </div>
+      <button class="menu-button" id="menuButton" aria-label="Toggle navigation" aria-expanded="false" aria-controls="mobileMenu">
+        <svg class="icon"><use href="#i-menu"/></svg>
+      </button>
+    </div>
+    <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile navigation">
+      <a href="#product">Product</a>
+      <a href="#customers">Customers</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">Resources</a>
+      <button class="btn btn-primary auth-trigger" data-mode="signup">Start for free</button>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <a class="announcement" href="#product">
+            <span class="announcement-label">New</span>
+            Meet Morrow Automations
+            <svg class="icon"><use href="#i-arrow"/></svg>
+          </a>
+          <h1>Make space for <span class="highlight">great work.<svg viewBox="0 0 240 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 8C60 1 162 1 238 6" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></span></h1>
+          <p>One calm, connected workspace to plan projects, automate busywork, and turn your team’s best ideas into meaningful outcomes.</p>
+          <div class="hero-actions">
+            <button class="btn btn-purple auth-trigger" data-mode="signup">Start for free <svg class="icon icon-arrow"><use href="#i-arrow"/></svg></button>
+            <a class="btn btn-light" href="#product"><span class="play-icon"><svg class="icon"><use href="#i-play"/></svg></span> See how it works</a>
+          </div>
+          <div class="hero-note">
+            <span><svg class="icon"><use href="#i-check"/></svg> Free 14-day trial</span>
+            <span><svg class="icon"><use href="#i-check"/></svg> No credit card required</span>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal reveal-delay" aria-label="Morrow project management dashboard preview">
+          <div class="visual-blob" aria-hidden="true"></div>
+          <div class="floating-time" aria-hidden="true">
+            <small>TIME SAVED THIS WEEK</small>
+            <b>11.4 <span>hrs</span></b>
+          </div>
+          <div class="app-window">
+            <div class="window-bar">
+              <div class="window-dots"><i></i><i></i><i></i></div>
+              <div class="window-address">app.morrow.so / projects</div>
+              <span style="width:28px"></span>
+            </div>
+            <div class="app-layout">
+              <aside class="app-sidebar" aria-hidden="true">
+                <div class="mini-logo"></div>
+                <div class="side-icon active"><svg class="icon"><use href="#i-grid"/></svg></div>
+                <div class="side-icon"><svg class="icon"><use href="#i-folder"/></svg></div>
+                <div class="side-icon"><svg class="icon"><use href="#i-chart"/></svg></div>
+                <div class="side-icon"><svg class="icon"><use href="#i-users"/></svg></div>
+                <div class="side-avatar">AK</div>
+              </aside>
+              <div class="app-main">
+                <div class="app-top">
+                  <div class="breadcrumb">Projects &nbsp;/&nbsp; <b>Website redesign</b></div>
+                  <div class="app-top-right">
+                    <div class="avatar-stack"><span>MC</span><span>JL</span><span>+4</span></div>
+                    <span class="app-more">•••</span>
+                  </div>
+                </div>
+                <div class="project-heading">
+                  <div><small>Q4 PROJECT</small><h3>Website redesign</h3></div>
+                  <button class="new-task" tabindex="-1">+ New task</button>
+                </div>
+                <div class="project-meta">
+                  <span class="meta-pill green">On track</span>
+                  <span class="meta-pill">Oct 24</span>
+                  <div class="progress-track"><i></i></div>
+                  <b>68%</b>
+                </div>
+                <div class="board">
+                  <div class="board-column">
+                    <div class="board-label"><span>TO DO</span><span>3</span></div>
+                    <div class="task-card">
+                      <span class="task-tag orange">DESIGN</span>
+                      <p>Mobile navigation concepts</p>
+                      <div class="task-bottom"><span class="task-person">JL</span><span class="task-date">Oct 18</span></div>
+                    </div>
+                    <div class="task-card">
+                      <span class="task-tag blue">CONTENT</span>
+                      <p>Finalize customer stories</p>
+                      <div class="task-line"></div><div class="task-line short"></div>
+                    </div>
+                  </div>
+                  <div class="board-column">
+                    <div class="board-label"><span>IN PROGRESS</span><span>2</span></div>
+                    <div class="task-card">
+                      <span class="task-tag">DEVELOPMENT</span>
+                      <p>Build responsive components</p>
+                      <div class="task-bottom"><span class="task-person" style="background:#c5bdf7">AK</span><span class="task-date">Today</span></div>
+                    </div>
+                    <div class="task-card">
+                      <span class="task-tag orange">DESIGN</span>
+                      <p>Homepage interactions</p>
+                      <div class="task-line"></div><div class="task-line short"></div>
+                    </div>
+                  </div>
+                  <div class="board-column">
+                    <div class="board-label"><span>COMPLETE</span><span>8</span></div>
+                    <div class="task-card">
+                      <span class="task-tag green">RESEARCH</span>
+                      <p>User testing round two</p>
+                      <div class="task-bottom"><span class="task-person" style="background:#bde2d1">MC</span><span class="task-date">Done</span></div>
+                    </div>
+                    <div class="task-card">
+                      <span class="task-tag blue">CONTENT</span>
+                      <p>Messaging framework</p>
+                      <div class="task-line"></div><div class="task-line short"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="floating-note" aria-hidden="true">
+            <div class="note-check"><svg class="icon"><use href="#i-check"/></svg></div>
+            <div><b>Launch approved!</b><small>Maya approved this just now</small></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="logo-cloud" aria-label="Customer logos">
+      <div class="container">
+        <p>Trusted by thoughtful teams at</p>
+        <div class="logo-list">
+          <div class="client-logo"><i></i> Northstar</div>
+          <div class="client-logo"><i></i> vertex</div>
+          <div class="client-logo"><i></i> Loomly</div>
+          <div class="client-logo"><i></i> Arcadia</div>
+          <div class="client-logo"><i></i> Superlist</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section features" id="product">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="eyebrow">One calm workspace</span>
+          <h2>Less managing.<br>More momentum.</h2>
+          <p>Everything your team needs to do its best work, without the noise, busywork, or endless status meetings.</p>
+        </div>
+
+        <div class="bento">
+          <article class="feature-card projects reveal">
+            <span class="feature-kicker"><svg class="icon"><use href="#i-folder"/></svg> Projects</span>
+            <h3>See the whole picture.</h3>
+            <p>Plan your way with flexible boards, timelines, and calendars that keep everyone moving in the same direction.</p>
+            <div class="mini-board" aria-hidden="true">
+              <div class="mini-column"><b>Planning</b><div class="mini-task"><i></i><i></i><div class="mini-task-footer"><i></i><i></i></div></div><div class="mini-task"><i></i><i></i><div class="mini-task-footer"><i></i><i></i></div></div></div>
+              <div class="mini-column"><b>In progress</b><div class="mini-task"><i></i><i></i><div class="mini-task-footer"><i></i><i></i></div></div><div class="mini-task"><i></i><i></i><div class="mini-task-footer"><i></i><i></i></div></div></div>
+              <div class="mini-column"><b>Done</b><div class="mini-task"><i></i><i></i><div class="mini-task-footer"><i></i><i></i></div></div><div class="mini-task"><i></i><i></i><div class="mini-task-footer"><i></i><i></i></div></div></div>
+            </div>
+          </article>
+
+          <article class="feature-card automation reveal reveal-delay">
+            <span class="feature-kicker"><svg class="icon"><use href="#i-zap"/></svg> Automations</span>
+            <h3>Put busywork on autopilot.</h3>
+            <p>Build powerful workflows in seconds. Morrow handles the handoffs, reminders, and updates for you.</p>
+            <div class="automation-flow" aria-hidden="true">
+              <div class="flow-node">
+                <div class="flow-icon"><svg class="icon"><use href="#i-check"/></svg></div>
+                <div><b>When a task is completed</b><small>Trigger · Any project</small></div>
+              </div>
+              <div class="flow-node">
+                <div class="flow-icon"><svg class="icon"><use href="#i-sparkle"/></svg></div>
+                <div><b>Notify the project owner</b><small>Action · Send a summary</small></div>
+                <div class="flow-toggle"></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="feature-card insights reveal">
+            <span class="feature-kicker"><svg class="icon"><use href="#i-chart"/></svg> Insights</span>
+            <h3>Decisions, not dashboards.</h3>
+            <p>Turn real-time progress into clear, useful insights. Spot risks early and keep every goal within reach.</p>
+            <div class="chart-wrap" aria-hidden="true">
+              <div class="chart-head"><div><small>TEAM VELOCITY</small><b>128 pts</b></div><span class="chart-delta">↑ 18.4%</span></div>
+              <div class="bar-chart"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            </div>
+          </article>
+
+          <article class="feature-card collaboration reveal reveal-delay">
+            <span class="feature-kicker"><svg class="icon"><use href="#i-message"/></svg> Collaboration</span>
+            <h3>Together, even when apart.</h3>
+            <p>Keep feedback, files, and decisions right where the work happens. No more digging through endless threads.</p>
+            <div class="comments" aria-hidden="true">
+              <div class="comment">
+                <div class="comment-avatar">MC</div>
+                <div><b>Maya Chen <span>2m ago</span></b><p>This feels so much clearer. Ready to ship! ✨</p><span class="reaction">💜 3</span></div>
+              </div>
+              <div class="comment">
+                <div class="comment-avatar">JL</div>
+                <div><b>Jonas Lee <span>Just now</span></b><p>Agreed — moving this to done.</p></div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="story" id="customers">
+      <div class="container">
+        <div class="story-card reveal">
+          <div>
+            <div class="quote-mark" aria-hidden="true">“</div>
+            <blockquote>Morrow gave us our Mondays back. We spend less time talking about work and more time doing the work that matters.</blockquote>
+            <div class="quote-author">
+              <div class="author-avatar">MC</div>
+              <div><b>Maya Chen</b><small>Co-founder & COO at Northstar</small></div>
+            </div>
+          </div>
+          <div class="story-stats">
+            <div class="story-stat"><b>32%</b><span>faster project delivery</span></div>
+            <div class="story-stat"><b>11h</b><span>saved per person, monthly</span></div>
+            <div class="story-stat"><b>4.9/5</b><span>average customer rating</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section pricing" id="pricing">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="eyebrow">Simple pricing</span>
+          <h2>Start small. Dream big.</h2>
+          <p>Try every feature free for 14 days. Upgrade when you’re ready, and cancel anytime.</p>
+        </div>
+
+        <div class="billing-toggle reveal">
+          <span>Monthly</span>
+          <button class="switch" id="billingSwitch" role="switch" aria-checked="true" aria-label="Use annual billing"></button>
+          <span>Yearly</span>
+          <span class="save-badge">Save 20%</span>
+        </div>
+
+        <div class="pricing-grid">
+          <article class="price-card reveal">
+            <h3 class="plan-name">Starter</h3>
+            <p class="plan-description">For personal projects and small teams finding their flow.</p>
+            <div class="price"><b>$0</b><span>forever</span></div>
+            <button class="btn btn-light auth-trigger" data-mode="signup">Get started free</button>
+            <ul class="plan-features">
+              <li><svg class="icon"><use href="#i-check"/></svg> Up to 5 team members</li>
+              <li><svg class="icon"><use href="#i-check"/></svg> Unlimited tasks and projects</li>
+              <li><svg class="icon"><use href="#i-check"/></svg> Board and calendar views</li>
+              <li><svg class="icon"><use href="#i-check"/></svg> 100 MB file storage</li>
+            </ul>
+          </article>
+
+          <article class="price-card featured reveal reveal-delay">
+            <span class="popular-badge">Most popular</span>
+            <h3 class="plan-name">Pro</h3>
+            <p class="plan-description">For growing teams ready to streamline how work gets done.</p>
+            <div class="price"><b data-monthly="$12" data-yearly="$10">$10</b><span>per user / month</span></div>
+            <button class="btn btn-purple auth-trigger" data-mode="signup">Start 14-day trial <svg class="icon icon-arrow"><use href="#i-arrow"/></svg></button>
+            <ul class="plan-features">
+              <li><svg class="icon"><use href="#i-check"/></svg> Unlimited team members</li>
+              <li><svg class="icon"><use href="#i-check"/></svg> Timeline and workload views</li>
+              <li><svg class="icon"><use href="#i-check"/></svg> Unlimited automations</li>
+              <li><svg class="icon"><use href="#i-check"/></svg> Goals and advanced reporting</li>
+              <li><svg class="icon"><use href="#i-check"/></svg> Unlimited file storage</li>
+            </ul>
+          </article>
+
+          <article class="price-card reveal">
+            <h3 class="plan-name">Business</h3>
+            <p class="plan-description">For organizations that need control, security, and support.</p>
+            <div class="price"><b data-monthly="$24" data-yearly="$19">$19</b><span>per user / month</span></div>
+            <button class="btn btn-light auth-trigger" data-mode="signup">Start 14-day trial</button>
+            <ul class="plan-features">
+              <li><svg class="icon"><use href="#i-check"/></svg> Everything in Pro</li>
+              <li><svg class="icon"><use href="#i-check"/></svg> SAML single sign-on</li>
+              <li><svg class="icon"><use href="#i-check"/></svg> Advanced permissions</li>
+              <li><svg class="icon"><use href="#i-check"/></svg> Audit logs and data export</li>
+              <li><svg class="icon"><use href="#i-check"/></svg> Priority support</li>
+            </ul>
+          </article>
+        </div>
+        <p class="pricing-note">Prices in USD. Yearly plans are billed annually.</p>
+      </div>
+    </section>
+
+    <section class="section faq" id="faq">
+      <div class="container faq-layout">
+        <div class="faq-intro reveal">
+          <span class="eyebrow">Questions, answered</span>
+          <h2>A few things you might be wondering.</h2>
+          <p>Can’t find what you need? Our friendly team is here to help.</p>
+          <a href="mailto:hello@morrow.example">Chat with our team <svg class="icon icon-arrow"><use href="#i-arrow"/></svg></a>
+        </div>
+        <div class="faq-list reveal">
+          <div class="faq-item open">
+            <button class="faq-question" aria-expanded="true">How does the 14-day free trial work?<svg class="icon"><use href="#i-chevron"/></svg></button>
+            <div class="faq-answer" style="max-height:160px"><p>You get full access to every Pro feature for 14 days—no credit card required. At the end of your trial, choose a plan or continue on our free Starter plan.</p></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">Can I import work from other tools?<svg class="icon"><use href="#i-chevron"/></svg></button>
+            <div class="faq-answer"><p>Yes. Our guided importer brings your projects, tasks, and teammates over from popular project management tools in just a few clicks.</p></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">Is my team’s data secure?<svg class="icon"><use href="#i-chevron"/></svg></button>
+            <div class="faq-answer"><p>Absolutely. Morrow uses encryption in transit and at rest, continuous monitoring, and regular independent security testing to keep your work protected.</p></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">Can I change or cancel my plan?<svg class="icon"><use href="#i-chevron"/></svg></button>
+            <div class="faq-answer"><p>Anytime. Upgrade, downgrade, or cancel from your workspace settings. If you cancel a paid plan, you’ll retain access through the end of your billing period.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-section">
+      <div class="container">
+        <div class="cta reveal">
+          <div class="cta-content">
+            <h2>Your best work is waiting.</h2>
+            <p>Join 12,000+ teams turning big ideas into meaningful outcomes with Morrow.</p>
+            <div class="cta-actions">
+              <button class="btn btn-primary auth-trigger" data-mode="signup">Start for free <svg class="icon icon-arrow"><use href="#i-arrow"/></svg></button>
+              <a class="btn btn-light" href="mailto:sales@morrow.example">Talk to sales</a>
+            </div>
+            <small>Free for 14 days · Set up in minutes · Cancel anytime</small>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="logo" href="#"><span class="logo-mark" aria-hidden="true"></span>morrow</a>
+          <p>The calm, connected workspace for teams who want to do the best work of their lives.</p>
+        </div>
+        <div class="footer-column">
+          <h3>Product</h3>
+          <a href="#product">Features</a><a href="#pricing">Pricing</a><a href="#product">Automations</a><a href="#product">Integrations</a>
+        </div>
+        <div class="footer-column">
+          <h3>Company</h3>
+          <a href="#customers">Customers</a><a href="mailto:hello@morrow.example">About</a><a href="mailto:hello@morrow.example">Careers</a><a href="mailto:press@morrow.example">Press</a>
+        </div>
+        <div class="footer-column">
+          <h3>Resources</h3>
+          <a href="#faq">Help center</a><a href="#faq">Community</a><a href="#faq">Guides</a><a href="mailto:hello@morrow.example">Contact</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="year"></span> Morrow Labs, Inc. &nbsp;·&nbsp; Privacy &nbsp;·&nbsp; Terms</span>
+        <div class="social-links"><a href="#" aria-label="Morrow on X">𝕏</a><a href="#" aria-label="Morrow on LinkedIn">in</a><a href="#" aria-label="Morrow on YouTube">▶</a></div>
+      </div>
+    </div>
+  </footer>
+
+  <dialog class="auth-dialog" id="authDialog">
+    <div class="dialog-inner">
+      <button class="dialog-close" id="dialogClose" aria-label="Close dialog"><svg class="icon"><use href="#i-x"/></svg></button>
+      <a class="logo dialog-logo" href="#" tabindex="-1"><span class="logo-mark" aria-hidden="true"></span>morrow</a>
+      <h2 id="dialogTitle">Start doing your best work</h2>
+      <p class="dialog-subtitle" id="dialogSubtitle">Create your free workspace. No credit card required.</p>
+      <form id="authForm">
+        <div class="form-field" id="nameField">
+          <label for="name">Your name</label>
+          <input id="name" name="name" type="text" autocomplete="name" placeholder="Alex Morgan" required>
+        </div>
+        <div class="form-field">
+          <label for="email">Work email</label>
+          <input id="email" name="email" type="email" autocomplete="email" placeholder="alex@company.com" required>
+        </div>
+        <div class="form-field" id="passwordField" hidden>
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password">
+        </div>
+        <button class="btn btn-purple" type="submit" id="authSubmit">Create my workspace <svg class="icon icon-arrow"><use href="#i-arrow"/></svg></button>
+      </form>
+      <p class="dialog-switch" id="dialogSwitch">Already have an account? <button type="button" data-switch="login">Log in</button></p>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"><svg class="icon"><use href="#i-check"/></svg><span id="toastText">You’re all set!</span></div>
+
+  <script>
+    const header = document.getElementById('siteHeader');
+    const menuButton = document.getElementById('menuButton');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const toast = document.getElementById('toast');
+    const toastText = document.getElementById('toastText');
+    let toastTimer;
+
+    function showToast(message) {
+      toastText.textContent = message;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 3800);
+    }
+
+    window.addEventListener('scroll', () => header.classList.toggle('scrolled', window.scrollY > 12), { passive: true });
+
+    menuButton.addEventListener('click', () => {
+      const open = mobileMenu.classList.toggle('open');
+      menuButton.setAttribute('aria-expanded', String(open));
+      menuButton.querySelector('use').setAttribute('href', open ? '#i-x' : '#i-menu');
+    });
+
+    mobileMenu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      mobileMenu.classList.remove('open');
+      menuButton.setAttribute('aria-expanded', 'false');
+      menuButton.querySelector('use').setAttribute('href', '#i-menu');
+    }));
+
+    document.addEventListener('click', event => {
+      if (!event.target.closest('.nav-wrap') && !event.target.closest('.mobile-menu')) {
+        mobileMenu.classList.remove('open');
+        menuButton.setAttribute('aria-expanded', 'false');
+        menuButton.querySelector('use').setAttribute('href', '#i-menu');
+      }
+    });
+
+    const authDialog = document.getElementById('authDialog');
+    const nameField = document.getElementById('nameField');
+    const passwordField = document.getElementById('passwordField');
+    const nameInput = document.getElementById('name');
+    const passwordInput = document.getElementById('password');
+    const dialogTitle = document.getElementById('dialogTitle');
+    const dialogSubtitle = document.getElementById('dialogSubtitle');
+    const authSubmit = document.getElementById('authSubmit');
+    const dialogSwitch = document.getElementById('dialogSwitch');
+    let authMode = 'signup';
+
+    function setAuthMode(mode) {
+      authMode = mode;
+      const signup = mode === 'signup';
+      nameField.hidden = !signup;
+      passwordField.hidden = signup;
+      nameInput.required = signup;
+      passwordInput.required = !signup;
+      dialogTitle.textContent = signup ? 'Start doing your best work' : 'Welcome back';
+      dialogSubtitle.textContent = signup ? 'Create your free workspace. No credit card required.' 
