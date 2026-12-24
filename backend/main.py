@@ -1,4 +1,5 @@
 from url_detector import analyze_url
+from knowledge_retriever import retrieve_knowledge
 from explanation_engine import generate_explanation
 from risk_engine import generate_risk_report
 from fastapi import FastAPI
@@ -51,10 +52,16 @@ def analyze_scam(request: ScamRequest):
         ml_result,
         final_report
     )
+    
+    knowledge_results = retrieve_knowledge(
+    message,
+    rule_result.get("categories", [])
+)
     return {
         "submitted_message": message,
         "investigation_report": final_report,
-        "explainable_report": explanation
+        "explainable_report": explanation,
+        "knowledge_results": knowledge_results
     }
 
 
